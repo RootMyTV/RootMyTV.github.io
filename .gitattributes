@@ -2,3 +2,4 @@
 
 # these need to be LF to run on webOS
 /files/*.sh text eol=lf
+/v53/files/*.sh text eol=lf
