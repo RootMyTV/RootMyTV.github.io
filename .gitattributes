@@ -1,4 +1,4 @@
 * text=auto
 
 # these need to be LF to run on webOS
-/files/* text eol=lf
+/files/*.sh text eol=lf
