@@ -5,11 +5,20 @@
 var net = require('net');
 var spawn = require('child_process').spawn;
 
+function objMerge() {
+  var out = {};
+  for (var i = 0; i < arguments.length; i++) {
+    var src = arguments[i];
+    for (var k in src) { out[k] = src[k]; }
+  }
+  return out;
+}
+
 if (!process.env.LOGSTREAM_DAEMON) {
   var child = spawn(process.execPath, [__filename], {
     detached: true,
     stdio: ['ignore', 'ignore', 'ignore', 'ipc'],
-    env: Object.assign({}, process.env, { LOGSTREAM_DAEMON: '1' })
+    env: objMerge(process.env, { LOGSTREAM_DAEMON: '1' })
   });
   child.on('message', function (m) {
     if (m === 'listening') {
@@ -31,9 +40,8 @@ if (!process.env.LOGSTREAM_DAEMON) {
 }
 
 process.on('uncaughtException', function (err) {
-  process.send({ error: err.code ? err.message : err.stack }, function () {
-    process.exit(1);
-  });
+  try { process.send({ error: err.code ? err.message : err.stack }); } catch (e) {}
+  setTimeout(function () { process.exit(1); }, 100);
 });
 
 var server = net.createServer(function (c) {

@@ -14,9 +14,3 @@ Some learning resources:
 https://projectzero.google/2021/01/in-wild-series-chrome-exploits.html
 
 https://issues.chromium.org/issues/40087661
-
-### CVE-2018-18281 (no longer used here, TODO: remove)
-
-https://projectzero.google/2019/01/taking-page-from-kernels-book-tlb-issue.html
-
-https://project-zero.issues.chromium.org/issues/42450763
